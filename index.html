@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WM ENGINEERING GROUP | المكتبة الهندسية المتقدمة</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131b2e;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --silver: #c0c0c0;
+            --text-white: #ffffff;
+            --text-dim: #a0aec0;
+            --accent-blue: #00d2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--gold), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Banner Section */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), url('banner.png') center/cover no-repeat;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--silver);
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, var(--gold), #b38f2a);
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--bg-card);
+            padding: 30px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+        .stat-item p {
+            color: var(--text-dim);
+        }
+
+        /* CEO Section */
+        .ceo-section {
+            padding: 80px 5%;
+            background: var(--bg-main);
+        }
+
+        .ceo-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            overflow: hidden;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .ceo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+        }
+
+        .ceo-info {
+            padding: 40px;
+        }
+
+        .ceo-info h3 {
+            color: var(--gold);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ceo-info h2 {
+            font-size: 2.3rem;
+            margin: 10px 0 20px;
+        }
+
+        .ceo-info p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* Engineering Library Section (NEW) */
+        .library-section {
+            padding: 80px 5%;
+            background: #080c16;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            background: var(--bg-card);
+            color: var(--text-white);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .lib-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lib-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+        }
+
+        .lib-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .lib-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lib-tag {
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .tag-power {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .tag-comm {
+            background: rgba(0, 210, 255, 0.2);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+        }
+
+        .tag-smart {
+            background: rgba(192, 192, 192, 0.2);
+            color: var(--silver);
+            border: 1px solid var(--silver);
+        }
+
+        .lib-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--text-white);
+        }
+
+        .lib-content p {
+            color: var(--text-dim);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Services Sections */
+        .services {
+            padding: 80px 5%;
+            background: #080b12;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .section-title p {
+            color: var(--text-dim);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Media Projects Grid */
+        .projects-sec {
+            padding: 80px 5%;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .project-card i {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Contact & Social Links */
+        .contact-sec {
+            padding: 80px 5%;
+            background: var(--bg-card);
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .phones-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .phone-card {
+            background: var(--bg-main);
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: #04060a;
+            padding: 30px;
+            text-align: center;
+            color: var(--text-dim);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ceo-card {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo-container">
+            <img src="logo.png" alt="WM Engineering Logo" class="logo-img" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=100&q=80'">
+            <div class="brand-name">WM ENGINEERING GROUP</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">عن الشركة</a></li>
+            <li><a href="#ceo">المدير التنفيذي</a></li>
+            <li><a href="#library">المكتبة الهندسية</a></li>
+            <li><a href="#services">تخصصاتنا</a></li>
+            <li><a href="#projects">المواقع الإسلامية</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>WM ENGINEERING GROUP</h1>
+            <h2>حلول هندسية متكاملة ومكتبة علمية في القوى والاتصالات</h2>
+            <p>نحن نقود المستقبل من خلال تقديم أحدث الحلول المبتكرة والمحتوى العلمي المتقدم في مجالات هندسة القوى الكهربائية، شبكات التوزيع، أنظمة الاتصالات الحديثة، والحلول الذكية وتكنولوجيا المعلومات.</p>
+            <div class="btn-group">
+                <a href="#library" class="btn btn-gold"><i class="fas fa-book-open"></i> تصفح المكتبة الهندسية</a>
+                <a href="https://wa.me/201069343051" class="btn btn-outline"><i class="fab fa-whatsapp"></i> تواصل عبر الواتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>+2026</h3>
+            <p>تأسيس ورؤية مستقبلية</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-bolt" style="font-size: 2rem; color: var(--gold);"></i>
+            <p>هندسة كهرباء باور</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-satellite-dish" style="font-size: 2rem; color: var(--gold);"></i>
+            <p>أنظمة اتصالات متطورة</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-city" style="font-size: 2rem; color: var(--gold);"></i>
+            <p>حلول المباني الذكية</p>
+        </div>
+    </div>
+
+    <!-- CEO Section -->
+    <section class="ceo-section" id="ceo">
+        <div class="ceo-card">
+            <img src="eng-wael.png" alt="Eng. Wael Mohamed" class="ceo-img" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'">
+            <div class="ceo-info">
+                <h3>قيادة وابتكار</h3>
+                <h2>Eng. Wael Mohamed</h2>
+                <p>المدير التنفيذي ومؤسس <strong>WM ENGINEERING GROUP</strong>. متخصص في قيادة وتصميم وتنفيذ المخططات الهندسية المعقدة لأنظمة الكهرباء والاتصالات، ودمج التقنيات الذكية لبناء بنية تحتية هندسية تعتمد عليها كبرى المنشآت.</p>
+                <div class="btn-group" style="justify-content: flex-start;">
+                    <a href="https://www.facebook.com/share/1961D4yhdU/" target="_blank" class="btn btn-outline"><i class="fab fa-facebook"></i> فيسبوك المهندس وائل</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Knowledge Library (NEW SECTION) -->
+    <section class="library-section" id="library">
+        <div class="section-title">
+            <h2>المكتبة الهندسية المتقدمة</h2>
+            <p>دليل علمي وعملي شامل لأهم مجالات كهرباء باور، الاتصالات، والأنظمة الذكية</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterSelection('all')">الكل</button>
+            <button class="tab-btn" onclick="filterSelection('power')">كهرباء باور (Power)</button>
+            <button class="tab-btn" onclick="filterSelection('comm')">اتصالات (Telecom)</button>
+            <button class="tab-btn" onclick="filterSelection('smart')">حلول ذكية (Smart)</button>
+        </div>
+
+        <div class="library-grid">
+            <!-- Article 1: Transformers & High Voltage -->
+            <div class="lib-card filter-item power">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80" alt="High Voltage Transformers" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-power"><i class="fas fa-bolt"></i> كهرباء باور</span>
+                    <h3>محولات الطاقة وشبكات الجهد العالي</h3>
+                    <p>شرح عملي لبنية محولات القوى الكهربائية (Step-up & Step-down Transformers)، طرق التبريد بالزيت والهواء، وحسابات الوقاية التفاضلية ضد القصر الكهربائي في شبكات التوزيع.</p>
+                </div>
+            </div>
+
+            <!-- Article 2: Distribution Panels -->
+            <div class="lib-card filter-item power">
+                <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=600&q=80" alt="Electrical Switchgear" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-power"><i class="fas fa-microchip"></i> كهرباء باور</span>
+                    <h3>لوحات التوزيع والقواطع الكهربائية (MDB & Switchgear)</h3>
+                    <p>دليل هندسي لتصميم لوحات التوزيع الرئيسية، اختيار قواطع الدورة الحساسة (MCCB & ACB)، وحساب قدرات أشرطة النحاس (Busbars) والمكثفات لتحسين معامل القدرة (Power Factor Correction).</p>
+                </div>
+            </div>
+
+            <!-- Article 3: Renewable Solar Energy -->
+            <div class="lib-card filter-item power">
+                <img src="https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Solar Energy Systems" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-power"><i class="fas fa-sun"></i> كهرباء باور</span>
+                    <h3>أنظمة الطاقة الشمسية الكهروضوئية (PV Solar Systems)</h3>
+                    <p>تحليل الأنظمة المتصلة بالشبكة (On-Grid) والمستقلة (Off-Grid)، حساب زوايا الميل للألواح الشمسية، اختيار العواكس (Inverters)، وأنظمة تخزين الطاقة بالبطاريات.</p>
+                </div>
+            </div>
+
+            <!-- Article 4: Fiber Optics Networks -->
+            <div class="lib-card filter-item comm">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Fiber Optics Cables" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-comm"><i class="fas fa-network-wired"></i> اتصالات</span>
+                    <h3>شبكات الألياف الضوئية (FTTH & Optical Fiber)</h3>
+                    <p>أساسيات نقل البيانات بسرعة الضوء عبر الألياف الزجاجية (Single-Mode & Multi-Mode)، التقنيات المستخدمة في اللحام الحراري (Fusion Splicing)، واختبار كابلات الألياف باستخدام جهاز OTDR.</p>
+                </div>
+            </div>
+
+            <!-- Article 5: Wireless & 5G Towers -->
+            <div class="lib-card filter-item comm">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="5G Cellular Towers" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-comm"><i class="fas fa-broadcast-tower"></i> اتصالات</span>
+                    <h3>شبكات المحمول والاتصالات اللاسلكية (5G & Microwave Links)</h3>
+                    <p>شرح لمعمارية أجهزة البث في المحطات الأساسية (Base Stations)، الترددات المستخدمة في شبكات 4G/5G، وتصميم وصلات الميكروويف لنقل البيانات عبر المسافات الطويلة.</p>
+                </div>
+            </div>
+
+            <!-- Article 6: Smart Home Automation -->
+            <div class="lib-card filter-item smart">
+                <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80" alt="Smart Home Automation" class="lib-img">
+                <div class="lib-content">
+                    <span class="lib-tag tag-smart"><i class="fas fa-city"></i> حلول ذكية</span>
+                    <h3>أنظمة التحكم في المباني والإنذار الذكي (BMS & Light Current)</h3>
+                    <p>دورة شاملة في أنظمة التيار الخفيف، تشمل كاميرات المراقبة الشبكية (IP CCTV)، أنظمة التحكم بالدخول (Access Control)، وإنذار الحريق المعنون (Addressable Fire Alarm Systems).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>تخصصاتنا الهندسية الرئيسية</h2>
+            <p>نجمع بين قوة الهندسة الكهربائية ودقة شبكات الاتصالات</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-charging-station"></i></div>
+                <h3>هندسة القوى الكهربائية (Power System)</h3>
+                <p>تصميم وتنفيذ شبكات الجهد العالي والمتوسط، لوحات التوزيع الرئيسية والفرعية، محولات الطاقة، وأنظمة الحماية الكهربائية وتوليد الطاقة الشمسية.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>هندسة الاتصالات وشبكات المعلومات</h3>
+                <p>تخطيط وبناء شبكات الألياف الضوئية (FTTH)، أنظمة التيار الخفيف (Light Current)، أبراج الاتصالات وتغطية الشبكات للمنشآت والمصانع.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-home"></i></div>
+                <h3>أنظمة المباني والحلول الذكية</h3>
+                <p>أنظمة التحكم الآلي للمباني (BMS)، كاميرات المراقبة المتقدمة، أنظمة الإنذار ضد الحريق، والتحكم بالدخول الذكي للمنشآت.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Projects Section -->
+    <section class="projects-sec" id="projects">
+        <div class="section-title">
+            <h2>المشاريع والتطبيقات البرمجية</h2>
+            <p>مواقع وتطبيقات إسلامية وهندسية تم تطويرها تحت إشراف المجموعة</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <i class="fas fa-book-quran"></i>
+                <h3>موقع القرآن الكريم</h3>
+                <p>منصة قرآنية تفاعلية باللغة الإنجليزية والعربية</p>
+                <br>
+                <a href="https://tedate101-beep.github.io/Holy-Quran-/quran_eng_wael.html" target="_blank" class="btn btn-outline">زيارة الموقع</a>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-hands-praying"></i>
+                <h3>موقع الأذكار والأحاديث</h3>
+                <p>موسوعة شاملة للأذكار والأحاديث النبوية الشريفة</p>
+                <br>
+                <a href="https://tedate101-beep.github.io/Islamic_Full_Azkar_And_Hadith/" target="_blank" class="btn btn-outline">زيارة الموقع</a>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>الموقع الشخصي للمهندس</h3>
+                <p>البورتفوليو والسيرة الذاتية للمهندس وائل محمد</p>
+                <br>
+                <a href="https://tedate101-beep.github.io/eng-wael-mohamed/" target="_blank" class="btn btn-outline">زيارة الموقع</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Social -->
+    <section class="contact-sec" id="contact">
+        <div class="section-title">
+            <h2>تواصل مع WM ENGINEERING GROUP</h2>
+            <p>نحن هنا للرد على كافة الاستفسارات والمشاريع الهندسية</p>
+        </div>
+
+        <div class="phones-container">
+            <a href="tel:01069343051" class="phone-card"><i class="fas fa-phone-alt" style="color:var(--gold)"></i> 01069343051</a>
+            <a href="tel:01515855823" class="phone-card"><i class="fas fa-phone-alt" style="color:var(--gold)"></i> 01515855823</a>
+            <a href="mailto:tedate101@gmail.com" class="phone-card"><i class="fas fa-envelope" style="color:var(--gold)"></i> tedate101@gmail.com</a>
+        </div>
+
+        <div class="social-grid">
+            <a href="https://www.facebook.com/share/1HUYbbXRWq/" target="_blank" class="social-btn" title="فيسبوك الشركة"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/wmengineeringgroup?igsh=M3RndGE3MnVod3p2" target="_blank" class="social-btn" title="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@wm.engineering.gr" target="_blank" class="social-btn" title="تيك توك"><i class="fab fa-tiktok"></i></a>
+            <a href="https://youtube.com/@engwaelmo7amed?si=6RXv8yz294NZnQ9z" target="_blank" class="social-btn" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/201069343051" target="_blank" class="social-btn" title="واتساب" style="border-color: #25D366; color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 لـ <strong>WM ENGINEERING GROUP</strong> | Eng. Wael Mohamed</p>
+    </footer>
+
+    <!-- Interactive Filtering Script -->
+    <script>
+        function filterSelection(category) {
+            const items = document.querySelectorAll('.filter-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
